@@ -137,6 +137,7 @@
 - Eberg Cooly C35HD
 - Eberg Qubo Q40HD
 - EG4 solar heat pump
+- EG4 DGWA3-12K mini split heat pump (AC only)
 - ElectriQ 12WMINV
 - ElectriQ Airflex, EcoSilent models
 - ElectriQ SupremeCool SC16HPW

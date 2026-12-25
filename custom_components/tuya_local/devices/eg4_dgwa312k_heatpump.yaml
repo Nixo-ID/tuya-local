@@ -1,0 +1,208 @@
+# EG4 DGWA3-12K / DGA3-12K mini split (AC only, no PV input).
+# Temperatures use the Fahrenheit dps 19/20: the unit keeps the setpoint
+# in F, and writing the Celsius dp 2 shifts it by rounding
+# (25C -> 26C -> 25C leaves dp 19 at 78F instead of 77F).
+name: Mini split heat pump
+products:
+  - id: gpjca2vt
+    manufacturer: EG4
+    model: DGWA3-12K
+entities:
+  - entity: climate
+    translation_key: aircon_extra
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            constraint: mode
+            conditions:
+              - dps_val: auto
+                value: auto
+              - dps_val: cold
+                value: cool
+              - dps_val: hot
+                value: heat
+              - dps_val: dry
+                value: dry
+              - dps_val: wind
+                value: fan_only
+      - id: 4
+        type: string
+        name: mode
+        hidden: true
+      - id: 19
+        type: integer
+        name: temperature
+        unit: F
+        range:
+          min: 61
+          max: 90
+      - id: 20
+        type: integer
+        name: current_temperature
+        unit: F
+      - id: 22
+        type: string
+        name: hvac_action
+        mapping:
+          - dps_val: "off"
+            value: idle
+          - dps_val: cooling
+            value: cooling
+          - dps_val: heating
+            value: heating
+          - dps_val: drying
+            value: drying
+          - dps_val: ventilation
+            value: fan
+      - id: 23
+        type: string
+        name: fan_mode
+        mapping:
+          - dps_val: auto
+            value: auto
+          - dps_val: low
+            value: low
+          - dps_val: mid
+            value: medium
+          - dps_val: high
+            value: high
+          - dps_val: strong
+            value: strong
+      - id: 101
+        type: boolean
+        name: preset_mode
+        mapping:
+          - dps_val: false
+            value: none
+          - dps_val: true
+            value: sleep
+      - id: 105
+        type: boolean
+        name: swing_mode
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            value: vertical
+  - entity: light
+    translation_key: display
+    dps:
+      - id: 11
+        type: boolean
+        name: switch
+  - entity: sensor
+    class: power
+    dps:
+      - id: 111
+        type: integer
+        name: sensor
+        unit: W
+        class: measurement
+  - entity: sensor
+    class: energy
+    dps:
+      - id: 110
+        type: integer
+        name: sensor
+        unit: Wh
+        class: total_increasing
+  - entity: switch
+    name: Energy saving
+    icon: "mdi:leaf"
+    category: config
+    dps:
+      - id: 112
+        type: boolean
+        name: switch
+  - entity: binary_sensor
+    name: Electric heat
+    icon: "mdi:heating-coil"
+    category: diagnostic
+    dps:
+      - id: 10
+        type: boolean
+        name: sensor
+  - entity: sensor
+    name: Compressor delay
+    icon: "mdi:timer-sand"
+    category: diagnostic
+    dps:
+      - id: 119
+        type: integer
+        name: sensor
+        class: measurement
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 24
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+      - id: 24
+        type: bitfield
+        name: fault_code
+      - id: 24
+        type: bitfield
+        name: description
+        mapping:
+          - dps_val: 0
+            value: ok
+          - dps_val: 1
+            value: indoor_eeprom_error
+          - dps_val: 2
+            value: indoor_fan_zero_cross_fault
+          - dps_val: 4
+            value: indoor_outdoor_communication_fault
+          - dps_val: 8
+            value: indoor_key_stuck
+          - dps_val: 16
+            value: outdoor_eeprom_error
+          - dps_val: 32
+            value: indoor_fan_communication_fault
+          - dps_val: 64
+            value: room_temperature_sensor_fault
+          - dps_val: 128
+            value: indoor_coil_sensor_fault
+          - dps_val: 256
+            value: outdoor_air_sensor_fault
+          - dps_val: 512
+            value: outdoor_coil_sensor_fault
+          - dps_val: 1024
+            value: discharge_temperature_sensor_fault
+          - dps_val: 2048
+            value: indoor_fan_stall
+          - dps_val: 4096
+            value: compressor_feedback_fault
+          - dps_val: 8192
+            value: refrigerant_leak
+          - dps_val: 16384
+            value: outdoor_fan_fault
+          - dps_val: 32768
+            value: input_current_fault
+          - dps_val: 65536
+            value: dc_low_voltage_protection
+          - dps_val: 131072
+            value: pfc_overcurrent
+          - dps_val: 262144
+            value: ipm_overtemperature
+          - dps_val: 524288
+            value: compressor_phase_loss
+          - dps_val: 1048576
+            value: compressor_stall
+          - dps_val: 2097152
+            value: ipm_overvoltage
+          - dps_val: 4194304
+            value: ipm_overcurrent
+          - dps_val: 8388608
+            value: ipm_undervoltage
+          - dps_val: 16777216
+            value: voltage_protection
